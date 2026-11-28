@@ -114,3 +114,37 @@ document.addEventListener("visibilitychange", () => {
     }
 
 });
+
+
+// Animação das barras de ferramentas
+document.addEventListener("DOMContentLoaded", () => {
+
+    const barras = document.querySelectorAll(".tool-progress");
+
+    const observador = new IntersectionObserver((entradas) => {
+
+        entradas.forEach((entrada) => {
+
+            if (entrada.isIntersecting) {
+
+                const barra = entrada.target;
+                const porcentagem = barra.dataset.width;
+
+                barra.style.width = porcentagem;
+
+                observador.unobserve(barra);
+            }
+
+        });
+
+    }, {
+        threshold: 0.4
+    });
+
+    barras.forEach((barra) => {
+        observador.observe(barra);
+    });
+
+});
+
+

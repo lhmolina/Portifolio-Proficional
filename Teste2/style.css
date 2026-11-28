@@ -459,21 +459,68 @@ body {
     transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
-/* ==========================================
-   7. SOBRE MIM
-========================================== */
-
-.about-content {
+/* Organização dos blocos sobre mim */
+.conteudo-sobre {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 60px;
+    gap: 30px;
+    width: 100%;
+    margin-top: 50px;
 }
 
-/* Área reservada para a animação */
-.dna-container {
+.historia-sobre {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
     min-height: 400px;
 }
+
+/* Textos da história */
+.textos-sobre {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    min-height: 300px;
+    margin: 0 auto;
+}
+
+.texto-sobre {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease,
+        visibility 0.6s ease;
+}
+
+.texto-sobre.ativo {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.texto-sobre h3 {
+    color: var(--text);
+    font-size: 2.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    max-width: 700px;
+    margin: 20px 0;
+    letter-spacing: -1px;
+}
+
+.texto-sobre p:not(.section-label) {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.9;
+    max-width: 680px;
+    margin-top: 15px;
+}
+
 
 /* Texto da seção */
 .about-text p {
@@ -481,6 +528,72 @@ body {
     color: var(--text-secondary);
     line-height: 1.9;
 }
+
+/* Painel de ferramentas */
+.tools-panel {
+    width: 100%;
+    margin-top: 50px;
+    padding: 35px;
+    background: rgba(16, 16, 20, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Título do painel */
+.tools-panel h3 {
+    color: var(--text);
+    font-size: 1.4rem;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+/* Organização das ferramentas */
+.tools-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 40px;
+}
+
+/* Cada ferramenta */
+.tool {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tool span {
+    color: var(--silver-light);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Fundo das barras */
+.tool-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.10);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Preenchimento das barras */
+.tool-progress {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        #7135c9,
+        #bd91ff
+    );
+    box-shadow: 0 0 12px rgba(152, 85, 255, 0.5);
+    transition: width 3s ease;
+}
+
 
 /* ==========================================
    8. CARREIRA
@@ -768,4 +881,158 @@ body[data-theme="light"] .background-video {
 /* Ajusta a camada de escurecimento */
 body[data-theme="light"] .background-overlay {
     background: rgba(255, 255, 255, 0.75);
+}
+
+/* Cartões da seção sobre mim */
+.bloco-sobre {
+    position: relative;
+    padding: 40px;
+    min-height: 350px;
+
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 18px;
+
+    backdrop-filter: blur(15px);
+
+    transition: 0.4s ease;
+}
+
+.bloco-sobre::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 3px;
+    height: 0;
+
+    background: linear-gradient(
+        to bottom,
+        var(--purple-light),
+        var(--purple)
+    );
+
+    border-radius: 10px;
+    transition: height 0.4s ease;
+}
+
+.bloco-sobre:hover::before {
+    height: 100%;
+}
+
+.bloco-sobre:hover {
+    transform: translateY(-8px);
+    border-color: rgba(152, 85, 255, 0.5);
+    box-shadow: 0 15px 40px rgba(152, 85, 255, 0.12);
+}
+
+.bloco-sobre:hover .icone-sobre {
+    background: rgba(152, 85, 255, 0.22);
+    border-color: var(--purple);
+    box-shadow: 0 0 20px rgba(152, 85, 255, 0.18);
+    transition: 0.4s ease;
+}
+
+/* Ícones dos cartões */
+.icone-sobre {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(152, 85, 255, 0.12);
+    border: 1px solid rgba(152, 85, 255, 0.25);
+    border-radius: 14px;
+
+    color: var(--purple-light);
+    font-size: 1.4rem;
+
+    margin-bottom: 30px;
+}
+
+/* Títulos dos cartões */
+.bloco-sobre h3 {
+    color: var(--text);
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 15px 0 20px;
+}
+
+/* Textos dos cartões */
+.bloco-sobre p:not(.section-label) {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+/* Ajuste para celulares e tablets */
+@media (max-width: 768px) {
+
+    .conteudo-sobre {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .bloco-sobre {
+        padding: 28px;
+        min-height: auto;
+    }
+
+    .bloco-sobre h3 {
+        font-size: 1.5rem;
+    }
+
+}
+
+/* Numeração dos cartões */
+.numero-sobre {
+    position: absolute;
+    top: 30px;
+    right: 35px;
+
+    color: rgba(189, 145, 255, 0.35);
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    transition: 0.4s ease;
+}
+
+.bloco-sobre:hover .numero-sobre {
+    color: var(--purple-light);
+    text-shadow: 0 0 20px rgba(152, 85, 255, 0.35);
+}
+
+/* Espaçamento exclusivo da seção sobre mim */
+.about .section-heading h2 {
+    margin-bottom: 15px;
+}
+
+.about .conteudo-sobre {
+    margin-top: 35px;
+}
+
+.about .section-heading h2 {
+    text-shadow: 0 0 30px rgba(152, 85, 255, 0.18);
+}
+
+/* Divisória entre sobre mim e ferramentas */
+.divisor-sobre {
+    width: 120px;
+    height: 2px;
+    margin: 70px auto 50px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--purple),
+        var(--silver),
+        transparent
+    );
+
+    box-shadow: 0 0 15px var(--purple-glow);
+    border-radius: 10px;
 }
