@@ -532,31 +532,31 @@ body {
 /* Painel de ferramentas */
 .tools-panel {
     width: 100%;
-    margin-top: 50px;
-    padding: 35px;
-    background: rgba(16, 16, 20, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 18px;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow:
-        0 15px 45px rgba(0, 0, 0, 0.3),
-        inset 0 1px 1px rgba(255, 255, 255, 0.08);
-}
+    margin-top: 65px;
+    padding: 40px;
 
-/* Título do painel */
-.tools-panel h3 {
-    color: var(--text);
-    font-size: 1.4rem;
-    margin-bottom: 30px;
-    font-weight: 600;
+    background: rgba(16, 16, 20, 0.72);
+
+    border: 1px solid rgba(152, 85, 255, 0.18);
+    border-radius: 20px;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.07);
+
+    transition: 0.4s ease;
 }
 
 /* Organização das ferramentas */
 .tools-list {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 28px 40px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 50px;
+    row-gap: 40px;
+    align-items: center;
 }
 
 /* Cada ferramenta */
@@ -567,17 +567,19 @@ body {
 }
 
 .tool span {
-    color: var(--silver-light);
-    font-size: 0.95rem;
+    color: var(--text);
+    font-size: 1.02rem;
     font-weight: 500;
+    letter-spacing: 0.4px;
 }
 
 /* Fundo das barras */
 .tool-bar {
     width: 100%;
-    height: 8px;
-    background: rgba(255, 255, 255, 0.10);
-    border-radius: 10px;
+    height: 11px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 20px;
     overflow: hidden;
 }
 
@@ -594,46 +596,95 @@ body {
     transition: width 3s ease;
 }
 
+.tool-progress {
+    filter: drop-shadow(0 0 5px rgba(189, 145, 255, 0.5));
+}
+
 
 /* ==========================================
    8. CARREIRA
 ========================================== */
 
+/* Linha do tempo profissional */
 .career-timeline {
     display: flex;
     flex-direction: column;
-    gap: 35px;
-    max-width: 850px;
+    gap: 50px;
+    width: 100%;
+    max-width: 900px;
+    margin: 60px auto 0;
+    padding-left: 35px;
+    border-left: 1px solid rgba(152, 85, 255, 0.4);
 }
 
-/* Cada experiência */
+/* Cada etapa da trajetória */
 .career-item {
-    border-left: 1px solid var(--purple);
-    padding: 10px 0 10px 25px;
+    position: relative;
+    padding: 0 0 15px 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    backdrop-filter: none;
+    transition: 0.4s ease;
+}
+
+/* Marcador da linha do tempo */
+.career-item::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: -42px;
+    width: 13px;
+    height: 13px;
+    background: var(--purple);
+    border: 3px solid #101012;
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(152, 85, 255, 0.5);
 }
 
 /* Data da experiência */
 .career-date {
+    display: inline-block;
     color: var(--purple-light);
-    font-size: 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    text-shadow: 0 0 15px rgba(152, 85, 255, 0.2);
 }
 
 /* Cargo */
 .career-item h3 {
-    font-size: 1.5rem;
+    color: var(--text);
+    font-size: 1.7rem;
+    font-weight: 600;
+    letter-spacing: -0.6px;
+    line-height: 1.3;
     margin: 10px 0;
+    transition: color 0.3s ease;
+}
+
+.career-item:hover h3 {
+    color: var(--purple-light);
 }
 
 /* Empresa */
 .career-company {
-    color: #ffffff;
+    color: var(--purple-light);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
     margin-bottom: 12px;
 }
 
 /* Descrição */
 .career-description {
     color: var(--text-secondary);
-    line-height: 1.7;
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 650px;
+    opacity: 0.9;
 }
 
 /* ==========================================
@@ -807,7 +858,7 @@ body {
 /* Quando o JavaScript definir o tema como light,
    essas cores substituirão as cores padrão */
 body[data-theme="light"] {
-    --background: #f2f2f4;
+    --background: #747477;
     --surface: #ffffff;
     --text: #151515;
     --text-secondary: #606060;
@@ -986,6 +1037,19 @@ body[data-theme="light"] .background-overlay {
         font-size: 1.5rem;
     }
 
+        .tools-panel {
+        padding: 25px;
+    }
+
+    .tools-list {
+        grid-template-columns: 1fr;
+        row-gap: 25px;
+    }
+
+    .tools-heading h3 {
+        font-size: 1.7rem;
+    }
+
 }
 
 /* Numeração dos cartões */
@@ -1035,4 +1099,27 @@ body[data-theme="light"] .background-overlay {
 
     box-shadow: 0 0 15px var(--purple-glow);
     border-radius: 10px;
+}
+
+/* Cabeçalho do painel de ferramentas */
+.tools-heading {
+    margin-bottom: 35px;
+}
+
+.tools-heading h3 {
+    color: var(--text);
+    font-size: 2.1rem;
+    font-weight: 600;
+    margin: 14px 0;
+    letter-spacing: -0.8px;
+    text-shadow: 0 0 20px rgba(152, 85, 255, 0.15);
+}
+
+/* Descrição */
+.career-description {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 650px;
+    opacity: 0.9;
 }
